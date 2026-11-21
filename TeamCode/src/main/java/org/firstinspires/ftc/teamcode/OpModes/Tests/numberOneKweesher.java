@@ -13,7 +13,6 @@ public class numberOneKweesher extends OpMode {
     Drivetrain legs;
     Lights allOfTheLights;
     Gamepad kweeshPad;
-    public int mode = 0;
 
     @Override
     public void init() {
@@ -30,19 +29,17 @@ public class numberOneKweesher extends OpMode {
 
         legs.gamepadInputs(kweeshPad);
 
-        if (kweeshPad.dpadDownWasPressed()) {
-            mode++;
+        if (allOfTheLights.mode % 2 == 0) {
+            allOfTheLights.movingColorChange(kweeshPad);
         }
-        if (mode % 2 == 0) {
+        else if (allOfTheLights.mode % 2 == 1) {
             allOfTheLights.timeColorChange();
         }
-        else {
-            allOfTheLights.movingColorChange(gamepad1);
-        }
+        allOfTheLights.modeSwitch(kweeshPad);
 
         telemetry.addData("ly", legs.ly);
         telemetry.addData("rx", legs.rx);
-        telemetry.addData("mode", mode);
+        telemetry.addData("mode", allOfTheLights.mode);
         telemetry.addData("pattern", allOfTheLights.colorscolorscolors);
         telemetry.addData("time elapsed", allOfTheLights.runtime.seconds());
 

@@ -5,12 +5,16 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import java.lang.reflect.Array;
+import java.util.Random;
+
 public class Lights {
 
     public RevBlinkinLedDriver zeppelin;
     public RevBlinkinLedDriver.BlinkinPattern colorscolorscolors;
     public float lightLY;
     public float lightRX;
+    public int mode = 0;
 
     public ElapsedTime runtime = new ElapsedTime();
 
@@ -34,8 +38,6 @@ public class Lights {
             colorscolorscolors = RevBlinkinLedDriver.BlinkinPattern.RED;
         }
 
-        zeppelin.setPattern(colorscolorscolors);
-
     }
 
     public void timeColorChange() {
@@ -48,7 +50,12 @@ public class Lights {
             colorscolorscolors = RevBlinkinLedDriver.BlinkinPattern.RED;
         }
 
-        zeppelin.setPattern(colorscolorscolors);
     }
 
+    public void modeSwitch(Gamepad switchPad) {
+        if (switchPad.dpadDownWasPressed()) {
+            mode++;
+        }
+        zeppelin.setPattern(colorscolorscolors);
+    }
 }
