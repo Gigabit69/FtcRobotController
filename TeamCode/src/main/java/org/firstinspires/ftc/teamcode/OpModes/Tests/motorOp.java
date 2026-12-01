@@ -36,6 +36,10 @@ public class motorOp extends OpMode {
     @Override
     public void loop() {
 
+        if (apePad.xWasPressed()) {
+            mode++;
+        }
+
         if (mode % 2 == 0) {
             if (apePad.aWasPressed()) {
                 motor.setVelocity(1200);
