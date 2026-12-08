@@ -78,6 +78,7 @@ public class Odometry {
         odoLeft = hwMap.get(DcMotorEx.class, "bottomLeftMotor");
         odoBack = hwMap.get(DcMotorEx.class, "odo");
 
+        //None of the odometry wheels should be reversed for this code (Check drivetrain constructor)
 
         resetEncoders();
 
@@ -96,23 +97,23 @@ public class Odometry {
     {
         Cn1 = C*(-odoRight.getCurrentPosition()/odoTPR) - prevCn1;
         Cn2 = C*(-odoLeft.getCurrentPosition()/odoTPR) - prevCn2;
-        Cn3 = C*(odoBack.getCurrentPosition()/odoTPR) - prevCn3;
+        Cn3 = C*(-odoBack.getCurrentPosition()/odoTPR) - prevCn3;
 
         TCn1 = C*(-odoRight.getCurrentPosition()/odoTPR);
         TCn2 = C*(-odoLeft.getCurrentPosition()/odoTPR);
 
         prevCn1 = C*(-odoRight.getCurrentPosition()/odoTPR);
         prevCn2 = C*(-odoLeft.getCurrentPosition()/odoTPR);
-        prevCn3 = C*(odoBack.getCurrentPosition()/odoTPR);
+        prevCn3 = C*(-odoBack.getCurrentPosition()/odoTPR);
 
         Xc = ((Cn1+Cn2)/2);
-        theta = ((TCn1-TCn2)/L);
-        thetaT = (Cn1 - Cn2)/L;
-        Xp = (Cn3 - (B*Math.toDegrees(-thetaT)));
+        theta = -((TCn1-TCn2)/L);
+        thetaT = -(Cn1 - Cn2)/L;
+        Xp = (Cn3 - (B*thetaT));
 
         // These Theta values have to be in radians (PLEASE HELP)
-        deltaX = (Xc*Math.cos(-theta) - Xp*Math.sin(theta));
-        deltaY = (Xc*Math.sin(theta) + Xp*Math.cos(-theta));
+        deltaX = (Xc*Math.sin(theta) + Xp*Math.cos(theta));
+        deltaY = (Xc*Math.cos(theta) - Xp * Math.sin(theta));
 
         curX += deltaX;
         curY += deltaY;
