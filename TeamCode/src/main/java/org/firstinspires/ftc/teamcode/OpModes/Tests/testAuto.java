@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.onbotjava.handlers.file.NewFile;
 import org.firstinspires.ftc.teamcode.Components.Drivetrain;
 import org.firstinspires.ftc.teamcode.Components.Odometry;
 import org.firstinspires.ftc.teamcode.Components.Pathfinder;
@@ -26,13 +27,19 @@ public class testAuto extends OpMode {
         odo = new Odometry(hardwareMap);
         path = new Pathfinder();
 
-        myPath.add(new Point(400,0,0));
-        myPath.add(new Point(400,200,180));
+//        myPath.add(new Point(0,0,90));
 
+//        myPath.add(new Point(0,200,0));
+        myPath.add(new Point(0,200,90));
 
-//        myPath.add(new Point(400,0,0));
-//        myPath.add(new Point(600,-200,0));
-//        myPath.add(new Point(800,0,0));
+//        myPath.add(new Point(200,200,90));
+        myPath.add(new Point(200,200,180));
+
+//        myPath.add(new Point(200,0,180));
+        myPath.add(new Point(200,0,270));
+
+//        myPath.add(new Point(0,0,270));
+        myPath.add(new Point(0,0,360));
 
     }
 
@@ -45,8 +52,6 @@ public class testAuto extends OpMode {
 
         path.continueSequence(myPath);
 
-        telemetry.addData("is at pos?? ", path.checkTarPos());
-        telemetry.addData("my point ", myPath.get(path.count).x);
         telemetry.addData("down for the count", path.count);
         telemetry.addData("curPosX: ", odo.curX);
         telemetry.addData("curPosY: ", odo.curY);
@@ -56,8 +61,13 @@ public class testAuto extends OpMode {
         telemetry.addData("tarPosY: ", path.tarY);
         telemetry.addData("tarPosTheta: ", path.tarHead);
 
-        telemetry.addData("the evil evil value: ", (path.tarHead%360) - (odo.cur0%360));
+        telemetry.addData("XMov", path.xMov);
+        telemetry.addData("YMov ", path.yMov);
+
         telemetry.addData("headMov ", path.headMov);
+
+        telemetry.addData("xdval = ", path.xdVal);
+        telemetry.addData("ydval = ", path.ydVal);
 
 
 

@@ -33,7 +33,7 @@ public class testMode extends OpMode {
     public void loop() {
         odometry.update();
 //        intake.update();
-        drivetrain.updateTeleop(0);
+        drivetrain.updateTeleop(odometry.cur0);
 //        out.update();
 
         telemetry.addData("X", odometry.curX);
