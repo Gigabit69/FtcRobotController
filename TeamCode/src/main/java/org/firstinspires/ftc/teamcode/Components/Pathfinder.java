@@ -8,13 +8,13 @@ public class Pathfinder {
 
     // FINALS
 
-    public final double buffer = 20.0;
-    public final double thetaBuffer = 10.0;
+    public final double buffer = 10.0;
+    public final double thetaBuffer = 5.0;
     public final double damp = 0.5;
     public final double velocityBuffer = 5.0;
 
-    public final double maxRange = 50.0;
-    public final double maxHeading = 45.0;
+    public final double maxRange = 400.0;
+    public final double maxHeading = 90.0;
 
     // DATA VARIABLES
 
@@ -87,20 +87,27 @@ public class Pathfinder {
                 && Math.abs(dTheta) <= velocityBuffer;
     }
 
+    double lastX = 0;
+    double lastY = 0;
+    double lastHead = 0;
+
+    public double xdVal = 0;
+    public double ydVal = 0;
 
     public void moveToTarget()
     {
-        double lastX = xMov;
-        double lastY = yMov;
-        double lastHead = headMov;
+         lastX = xMov;
+         lastY = yMov;
+         lastHead = headMov;
 
         if(!checkTarPos()){
 
             double headDist = (tarHead%360)-(theta%360);
 
-            xMov = Math.min(maxRange, Math.max(((Math.floor(Math.abs(tarX-x)))/maxRange)*(1.0/10.0), 0.05));
-            yMov = Math.min(maxRange, Math.max(((Math.floor(Math.abs(tarY-y)))/maxRange)*(1.0/10.0), 0.05));
-            headMov = Math.min(maxHeading, Math.max((Math.floor(Math.abs(headDist))/maxHeading)*(1.0/5.0),0.1));
+            xMov = Math.max(Math.min(Math.floor(Math.abs(tarX-x))/maxRange,1.0),0.05);
+            yMov = Math.max(Math.min(Math.floor(Math.abs(tarY-y))/maxRange, 1.0),0.05);
+
+            headMov = Math.max(Math.min(Math.floor(Math.abs(headDist))/maxHeading, 1.0),0.05);
 
             if(tarX-x < 0)
             {
@@ -111,13 +118,16 @@ public class Pathfinder {
                 yMov *= -1;
             }
             //Reversing this for fun
-            if(headDist > 0)
+            if(headDist < 0)
             {
                 headMov *= -1;
             }
 
-            xMov -= (xMov-lastX)*damp;
-            yMov -= (yMov-lastY)*damp;
+            xdVal = (xMov-lastX)*damp;
+            ydVal = (yMov-lastY)*damp;
+
+            xMov -= xdVal;
+            yMov -= ydVal;
             headMov -= (headMov-lastHead)*damp;
 
         }
