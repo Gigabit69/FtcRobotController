@@ -8,9 +8,9 @@ public class Pathfinder {
 
     // FINALS
 
-    public final double buffer = 20.0;
+    public final double buffer = 10.0;
     public final double thetaBuffer = 5.0;
-    public final double damp = 0.9;
+    public final double damp = 0.5;
     public final double velocityBuffer = 5.0;
 
     public final double maxRange = 400.0;
@@ -104,10 +104,10 @@ public class Pathfinder {
 
             double headDist = (tarHead%360)-(theta%360);
 
-            xMov = Math.min(Math.floor(Math.abs(tarX-x))/maxRange,1.0);
-            yMov = Math.min(Math.floor(Math.abs(tarY-y))/maxRange, 1.0);
+            xMov = Math.max(Math.min(Math.floor(Math.abs(tarX-x))/maxRange,1.0),0.05);
+            yMov = Math.max(Math.min(Math.floor(Math.abs(tarY-y))/maxRange, 1.0),0.05);
 
-            headMov = Math.min(Math.floor(Math.abs(headDist))/maxHeading, 1.0);
+            headMov = Math.max(Math.min(Math.floor(Math.abs(headDist))/maxHeading, 1.0),0.05);
 
             if(tarX-x < 0)
             {

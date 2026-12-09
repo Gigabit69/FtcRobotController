@@ -29,16 +29,16 @@ public class testAuto extends OpMode {
 
 //        myPath.add(new Point(0,0,90));
 
-        myPath.add(new Point(200,0,0));
-        myPath.add(new Point(200,0,90));
+//        myPath.add(new Point(0,200,0));
+        myPath.add(new Point(0,200,90));
 
-        myPath.add(new Point(200,200,90));
+//        myPath.add(new Point(200,200,90));
         myPath.add(new Point(200,200,180));
 
-        myPath.add(new Point(0,200,180));
-        myPath.add(new Point(200,200,270));
+//        myPath.add(new Point(200,0,180));
+        myPath.add(new Point(200,0,270));
 
-        myPath.add(new Point(0,0,270));
+//        myPath.add(new Point(0,0,270));
         myPath.add(new Point(0,0,360));
 
     }

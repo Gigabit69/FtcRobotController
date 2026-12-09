@@ -33,7 +33,7 @@ public class Odometry {
     *
     * */
 
-    //190.5044
+    //295.7
     static final double odoTPR = 2000.0;
     static final double C = 2*Math.PI*16;
     static final double L = 295.7;
