@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import org.firstinspires.ftc.teamcode.Components.Drivetrain;
 import org.firstinspires.ftc.teamcode.Components.Intake;
 import org.firstinspires.ftc.teamcode.Components.Odometry;
-import org.firstinspires.ftc.teamcode.Components.Outtake;
+import org.firstinspires.ftc.teamcode.Components.Shooter;
 
 @TeleOp(name= "testOdo")
 public class testMode extends OpMode {
@@ -19,14 +19,16 @@ public class testMode extends OpMode {
     Drivetrain drivetrain;
     Odometry odometry;
 //    Intake intake;
-//    Outtake out;
+    Shooter shotty;
+    Gamepad testPad;
 
     @Override
     public void init() {
-        drivetrain = new Drivetrain(hardwareMap, gamepad1);
+        testPad = gamepad1;
+        drivetrain = new Drivetrain(hardwareMap, testPad);
         odometry = new Odometry(hardwareMap);
 //        intake = new Intake(hardwareMap, gamepad1);
-//        out = new Outtake(hardwareMap, gamepad1);
+        shotty = new Shooter(hardwareMap);
     }
 
     @Override
@@ -34,7 +36,7 @@ public class testMode extends OpMode {
         odometry.update();
 //        intake.update();
         drivetrain.updateTeleop(odometry.cur0);
-//        out.update();
+        shotty.shooterInputs(testPad);
 
         telemetry.addData("X", odometry.curX);
         telemetry.addData("Y", odometry.curY);
