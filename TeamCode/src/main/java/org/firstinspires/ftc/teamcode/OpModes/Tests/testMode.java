@@ -18,7 +18,7 @@ public class testMode extends OpMode {
 
     Drivetrain drivetrain;
     Odometry odometry;
-//    Intake intake;
+    Intake intake;
     Shooter shotty;
     Gamepad testPad;
 
@@ -27,14 +27,14 @@ public class testMode extends OpMode {
         testPad = gamepad1;
         drivetrain = new Drivetrain(hardwareMap, testPad);
         odometry = new Odometry(hardwareMap);
-//        intake = new Intake(hardwareMap, gamepad1);
+        intake = new Intake(hardwareMap);
         shotty = new Shooter(hardwareMap);
     }
 
     @Override
     public void loop() {
         odometry.update();
-//        intake.update();
+        intake.intakeInputs(testPad);
         drivetrain.updateTeleop(odometry.cur0);
         shotty.shooterInputs(testPad);
 
